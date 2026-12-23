@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-script: "Kaushan Script", cursive;
+  --font-hand: "Caveat", cursive;
+  --color-brand-black: #101113;
+  --color-brand-charcoal: #1B1D20;
+  --color-brand-yellow: #FFD629;
+  --color-brand-blue: #1769E8;
+  --color-brand-light: #F7F5F2;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #101113;
+    color: #ffffff;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
