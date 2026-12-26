@@ -11,6 +11,7 @@ const NAV_ITEMS = [
   { label: 'T-Shirts', to: '/shop?category=t-shirts', type: 'category', slug: 't-shirts' },
   { label: 'Jerseys', to: '/shop?category=jerseys', type: 'category', slug: 'jerseys' },
   { label: 'Embroidery', to: '/shop?category=embroidery', type: 'category', slug: 'embroidery' },
+  { label: 'Customise', to: '#customise', type: 'section' },
   { label: 'About', to: '#about', type: 'section' },
   { label: 'Contact', to: '#footer', type: 'section' },
 ];

@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { useSearchParams, Link } from 'react-router-dom';
-import { ArrowLeft, SlidersHorizontal } from 'lucide-react';
+import { ArrowLeft, SlidersHorizontal, Palette, ArrowRight } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { products } from '../data/products';
 import { categories } from '../data/categories';
@@ -148,6 +148,38 @@ export default function Shop() {
             ))}
           </motion.div>
         )}
+
+        {/* Quick Link Banner to Live Custom Jersey Studio */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.55, ease: EASE_EDITORIAL }}
+          className="mt-10 rounded-2xl bg-[#16181C] border border-white/10 p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"
+        >
+          <div className="flex items-start gap-3.5">
+            <div className="w-11 h-11 rounded-xl bg-[#FFD629]/15 border border-[#FFD629]/30 text-[#FFD629] flex items-center justify-center shrink-0">
+              <Palette className="w-5 h-5" />
+            </div>
+            <div>
+              <h2 className="text-lg sm:text-xl font-extrabold text-white">
+                Want Custom Jersey Colours, Patterns &amp; Numbers?
+              </h2>
+              <p className="text-xs sm:text-sm text-white/65 mt-1">
+                Launch our live interactive Jersey Studio to change body colour, stripes, collar,
+                fabric GSM, name, and squad number in real time.
+              </p>
+            </div>
+          </div>
+
+          <Link
+            to="/#customise"
+            className="shrink-0 inline-flex items-center gap-2 bg-[#FFD629] hover:bg-[#ffe15c] text-[#101113] font-extrabold text-xs sm:text-sm px-6 py-3 rounded-full transition-colors"
+          >
+            <span>Open Jersey Studio</span>
+            <ArrowRight className="w-4 h-4" />
+          </Link>
+        </motion.div>
       </div>
     </main>
   );

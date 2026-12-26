@@ -4,6 +4,7 @@ import HeroSlider from '../components/HeroSlider';
 import CategoryShowcase from '../components/CategoryShowcase';
 import Collections from '../components/Collections';
 import BenefitsBar from '../components/BenefitsBar';
+import JerseyCustomizer from '../components/JerseyCustomizer';
 import AboutSection from '../components/AboutSection';
 import InstagramGallery from '../components/InstagramGallery';
 import { getLenisInstance } from '../hooks/useLenis';
@@ -33,6 +34,7 @@ export default function Home() {
       <CategoryShowcase />
       <Collections />
       <BenefitsBar />
+      <JerseyCustomizer />
       <AboutSection />
       <InstagramGallery />
     </main>

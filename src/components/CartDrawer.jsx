@@ -5,6 +5,7 @@ import { FaWhatsapp } from 'react-icons/fa';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useShop } from '../context/shopStore';
 import { EASE_EDITORIAL, SPRING_SNAPPY } from '../motion/variants';
+import JerseyPreviewSVG from './JerseyPreviewSVG';
 
 export default function CartDrawer() {
   const {
@@ -130,21 +131,31 @@ export default function CartDrawer() {
                       className="flex gap-3.5 bg-[#1B1D20] border border-white/10 rounded-xl p-3"
                     >
                       <Link
-                        to={`/product/${item.id}`}
+                        to={item.customSpecs ? '/#customise' : `/product/${item.id}`}
                         onClick={closeDrawer}
-                        className="w-20 h-20 rounded-lg overflow-hidden bg-[#F2F1EE] shrink-0"
+                        className={`w-20 h-20 rounded-lg overflow-hidden shrink-0 ${
+                          item.customSpecs ? 'bg-[#101113] border border-white/10' : 'bg-[#F2F1EE]'
+                        }`}
                       >
-                        <img
-                          src={item.image}
-                          alt={item.name}
-                          className="w-full h-full object-cover"
-                        />
+                        {item.customSpecs ? (
+                          <JerseyPreviewSVG
+                            {...item.customSpecs}
+                            view="back"
+                            className="w-full h-full p-1"
+                          />
+                        ) : (
+                          <img
+                            src={item.image}
+                            alt={item.name}
+                            className="w-full h-full object-cover"
+                          />
+                        )}
                       </Link>
 
                       <div className="flex-1 min-w-0">
                         <div className="flex items-start justify-between gap-2">
                           <Link
-                            to={`/product/${item.id}`}
+                            to={item.customSpecs ? '/#customise' : `/product/${item.id}`}
                             onClick={closeDrawer}
                             className="text-sm font-bold text-white hover:text-[#FFD629] truncate"
                           >
@@ -162,9 +173,21 @@ export default function CartDrawer() {
 
                         <div className="text-xs text-white/65 mt-0.5">
                           Size: <span className="text-white font-semibold">{item.size}</span>
+                          {item.customSpecs && (
+                            <span className="inline-flex items-center gap-1 ml-2 align-middle">
+                              <span
+                                className="w-2.5 h-2.5 rounded-full border border-white/30 inline-block"
+                                style={{ backgroundColor: item.customSpecs.baseColor }}
+                              />
+                              <span
+                                className="w-2.5 h-2.5 rounded-full border border-white/30 inline-block"
+                                style={{ backgroundColor: item.customSpecs.accentColor }}
+                              />
+                            </span>
+                          )}
                           {item.customText && (
                             <span className="block text-[#FFD629] truncate mt-0.5">
-                              Custom: {item.customText}
+                              {item.customText}
                             </span>
                           )}
                         </div>

@@ -18,22 +18,24 @@ import { SPRING_SNAPPY } from './motion/variants';
 
 function AppShell() {
   useLenis();
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   const { toast } = useShop();
 
   useEffect(() => {
-    const lenis = getLenisInstance();
-    if (lenis) {
-      lenis.scrollTo(0, { immediate: true });
-    } else {
-      window.scrollTo(0, 0);
+    if (!hash) {
+      const lenis = getLenisInstance();
+      if (lenis) {
+        lenis.scrollTo(0, { immediate: true });
+      } else {
+        window.scrollTo(0, 0);
+      }
     }
 
     const rafId = requestAnimationFrame(() => {
       ScrollTrigger.refresh();
     });
     return () => cancelAnimationFrame(rafId);
-  }, [pathname]);
+  }, [pathname, hash]);
 
   return (
     <MotionConfig reducedMotion="user">

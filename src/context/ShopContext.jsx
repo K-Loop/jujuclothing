@@ -71,7 +71,7 @@ export function ShopProvider({ children }) {
   }, [toast]);
 
   const addToCart = useCallback(
-    (product, { size = 'L', customText = '', quantity = 1 } = {}) => {
+    (product, { size = 'L', customText = '', quantity = 1, customSpecs = null } = {}) => {
       const cleanCustom = customText.trim();
       const itemKey = `${product.id}__${size}__${cleanCustom}`;
 
@@ -93,6 +93,7 @@ export function ShopProvider({ children }) {
             image: product.image,
             size,
             customText: cleanCustom,
+            customSpecs,
             quantity,
           },
         ];

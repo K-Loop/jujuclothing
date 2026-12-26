@@ -249,6 +249,15 @@ function ProductDetailsContent({ product }) {
                 <FaWhatsapp className="w-4 h-4 text-[#25D366]" />
                 <span>Custom Bulk Enquiry</span>
               </a>
+
+              {product.category === 'jerseys' && (
+                <Link
+                  to="/#customise"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#1769E8] hover:bg-blue-600 text-white text-xs font-bold transition-colors"
+                >
+                  <span>Change Colours in Jersey Studio</span>
+                </Link>
+              )}
             </motion.div>
 
             <motion.div
